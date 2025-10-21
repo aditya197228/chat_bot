@@ -9,7 +9,10 @@ app.use(cors()); // This allows any website to call your new API
 // These are your secrets, which you will set in Render's "Environment Variables"
 const BOTPRESS_API_KEY = process.env.BOTPRESS_API_KEY;
 const BOTPRESS_BOT_ID = process.env.BOTPRESS_BOT_ID;
-const BOTPRESS_API_URL = 'https://api.botpress.cloud/v1/chat/messages';
+
+// === THIS IS THE CORRECTED LINE ===
+// It now builds the correct URL using your Bot ID
+const BOTPRESS_API_URL = `https://api.botpress.cloud/v1/bots/${BOTPRESS_BOT_ID}/messages`;
 
 // This is your new public API endpoint (e.g., https://your-name.onrender.com/ask)
 app.post('/ask', async (req, res) => {
@@ -25,7 +28,7 @@ app.post('/ask', async (req, res) => {
 
     // Call the REAL Botpress API from your server, using your SECRET keys
     const botpressResponse = await axios.post(
-      BOTPRESS_API_URL,
+      BOTPRESS_API_URL, // This is now the correct URL
       {
         "channel": "web",
         "type": "text",
@@ -35,7 +38,7 @@ app.post('/ask', async (req, res) => {
       {
         headers: {
           'Authorization': `Bearer ${BOTPRESS_API_KEY}`,
-          'x-bot-id': BOTPRESS_BOT_ID,
+          // The 'x-bot-id' header is not needed for this endpoint
           'Content-Type': 'application/json'
         }
       }
